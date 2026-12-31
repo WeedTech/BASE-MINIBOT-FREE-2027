@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINIBOT FREE — Pairing</title>
+
+<style>
+:root {
+    --bg: #030806;
+    --panel: rgba(8, 18, 13, 0.78);
+    --border: rgba(0, 255, 132, 0.18);
+    --text: #f1fff7;
+    --muted: #84958c;
+    --accent: #00ff88;
+    --accent2: #00cfff;
+    --glow: rgba(0, 255, 136, 0.45);
+    --mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0,255,136,.12), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(0,207,255,.10), transparent 30%),
+        #030806;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* BACKGROUND LIGHT */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite alternate;
+}
+
+body::before {
+    background: rgba(0,255,136,.16);
+    top: -120px;
+    left: -100px;
+}
+
+body::after {
+    background: rgba(0,207,255,.12);
+    bottom: -120px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    from { transform: translate(0,0); }
+    to { transform: translate(35px,25px); }
+}
+
+/* CARD */
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 410px;
+    padding: 34px 28px;
+    border-radius: 22px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 30px rgba(0,255,136,.08),
+        0 25px 80px rgba(0,0,0,.65);
+    animation: cardIn .7s ease;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* GLOW LINE */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    width: 76%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--accent),
+        var(--accent2),
+        transparent
+    );
+    box-shadow: 0 0 18px var(--accent);
+}
+
+/* LOGO */
+.logo {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 18px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 900;
+    color: #00150b;
+    background: linear-gradient(135deg, #00ff88, #00d9ff);
+    box-shadow:
+        0 0 15px rgba(0,255,136,.55),
+        0 0 45px rgba(0,255,136,.25);
+    animation: logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow {
+    from {
+        box-shadow:
+            0 0 12px rgba(0,255,136,.4),
+            0 0 30px rgba(0,255,136,.15);
+    }
+    to {
+        box-shadow:
+            0 0 25px rgba(0,255,136,.8),
+            0 0 60px rgba(0,255,136,.35);
+    }
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px var(--accent);
+}
+
+h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    text-shadow:
+        0 0 15px rgba(0,255,136,.22);
+}
+
+.subtitle {
+    margin: 9px 0 28px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* INPUT */
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #aab9b1;
+    font-size: 12px;
+}
+
+.input-box {
+    position: relative;
+}
+
+input[type="text"] {
+    width: 100%;
+    height: 52px;
+    padding: 0 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,255,136,.16);
+    outline: none;
+    background: rgba(0,0,0,.35);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    transition: .25s ease;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow:
+        0 0 0 3px rgba(0,255,136,.08),
+        0 0 22px rgba(0,255,136,.16);
+}
+
+input::placeholder {
+    color: #4c5b53;
+}
+
+/* MAIN BUTTON */
+button {
+    width: 100%;
+    height: 52px;
+    margin-top: 17px;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #00150b;
+    font-weight: 800;
+    font-size: 14px;
+    background: linear-gradient(
+        100deg,
+        #00ff88,
+        #00eaff,
+        #00ff88
+    );
+    background-size: 200% auto;
+    box-shadow:
+        0 0 15px rgba(0,255,136,.35),
+        0 8px 30px rgba(0,255,136,.12);
+    transition: .25s ease;
+    animation: buttonLight 3s linear infinite;
+}
+
+@keyframes buttonLight {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 25px rgba(0,255,136,.6),
+        0 10px 35px rgba(0,255,136,.18);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* RESULT */
+.result {
+    display: none;
+    margin-top: 25px;
+    animation: resultIn .4s ease;
+}
+
+.result.visible {
+    display: block;
+}
+
+@keyframes resultIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-label {
+    margin: 0 0 9px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+}
+
+.code-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 7px 7px 13px;
+    border: 1px solid rgba(0,255,136,.25);
+    border-radius: 13px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,255,136,.10),
+            rgba(0,207,255,.05)
+        );
+    box-shadow:
+        inset 0 0 25px rgba(0,255,136,.04),
+        0 0 20px rgba(0,255,136,.08);
+}
+
+.code {
+    flex: 1;
+    text-align: center;
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-shadow:
+        0 0 10px rgba(0,255,136,.8),
+        0 0 25px rgba(0,255,136,.35);
+}
+
+.copy-btn {
+    width: 43px;
+    height: 43px;
+    margin: 0;
+    flex-shrink: 0;
+    border-radius: 9px;
+    color: var(--accent);
+    background: rgba(0,255,136,.10);
+    box-shadow: none;
+    font-size: 18px;
+    animation: none;
+}
+
+.copy-btn:hover {
+    background: rgba(0,255,136,.22);
+    box-shadow: 0 0 18px rgba(0,255,136,.25);
+}
+
+.copy-feedback {
+    height: 18px;
+    margin-top: 7px;
+    color: var(--accent);
+    text-align: right;
+    font-size: 11px;
+    opacity: 0;
+    transition: .2s;
+}
+
+.copy-feedback.visible {
+    opacity: 1;
+}
+
+/* ERROR */
+.error {
+    display: none;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(255,70,70,.08);
+    border: 1px solid rgba(255,70,70,.18);
+    color: #ff7373;
+    font-size: 12px;
+}
+
+.error.visible {
+    display: block;
+}
+
+/* FOOTER */
+.footer {
+    margin: 27px 0 0;
+    text-align: center;
+    color: #405047;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: #66776e;
+    font-size: 10px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .35;
+        box-shadow: 0 0 3px var(--accent);
+    }
+}
+
+@media (max-width: 420px) {
+    .card {
+        padding: 29px 21px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">M</div>
+
+    <p class="eyebrow">WhatsApp Connection</p>
+
+    <h1>MINIBOT FREE</h1>
+
+    <p class="subtitle">
+        Enter your WhatsApp number with country code
+        to receive your pairing code.
+    </p>
+
+    <label for="phone">Phone number</label>
+
+    <div class="input-box">
+        <input
+            type="text"
+            id="phone"
+            placeholder="+509XXXXXXXX"
+            inputmode="tel"
+        >
+    </div>
+
+    <button id="submitBtn">
+        Get Pairing Code
+    </button>
+
+    <div class="error" id="errorBox"></div>
+
+    <div class="result" id="resultBox">
+
+        <p class="result-label">Pairing Code</p>
+
+        <div class="code-wrapper">
+
+            <div class="code" id="codeValue">
+                — — — — — — — —
+            </div>
+
+            <button
+                class="copy-btn"
+                id="copyBtn"
+                title="Copy code"
+            >
+                📋
+            </button>
+
+        </div>
+
+        <div class="copy-feedback" id="copyFeedback">
+            Copied!
+        </div>
+
+    </div>
+
+    <p class="footer">
+        WEED TECH BOT • MADE BY WEED TECH
+    </p>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        System Online
+    </div>
+
+</div>
+
+<script>
+
+const btn = document.getElementById("submitBtn");
+const phoneInput = document.getElementById("phone");
+const resultBox = document.getElementById("resultBox");
+const codeValue = document.getElementById("codeValue");
+const errorBox = document.getElementById("errorBox");
+const copyBtn = document.getElementById("copyBtn");
+const copyFeedback = document.getElementById("copyFeedback");
+
+btn.addEventListener("click", async () => {
+
+    const number = phoneInput.value.trim();
+
+    errorBox.classList.remove("visible");
+    resultBox.classList.remove("visible");
+    copyFeedback.classList.remove("visible");
+
+    if (!number) {
+        errorBox.textContent = "Please enter a phone number.";
+        errorBox.classList.add("visible");
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Requesting...";
+
+    try {
+
+        const res = await fetch("/api/pair", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                number
+            })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+            throw new Error(
+                data.error || "Failed to get pairing code"
+            );
+        }
+
+        codeValue.textContent = data.code;
+        resultBox.classList.add("visible");
+
+    } catch (err) {
+
+        errorBox.textContent = err.message;
+        errorBox.classList.add("visible");
+
+    } finally {
+
+        btn.disabled = false;
+        btn.textContent = "Get Pairing Code";
+
+    }
+
+});
+
+copyBtn.addEventListener("click", async () => {
+
+    const code = codeValue.textContent;
+
+    if (
+        !code ||
+        code === "— — — — — — — —"
+    ) return;
+
+    try {
+
+        await navigator.clipboard.writeText(code);
+
+        copyFeedback.classList.add("visible");
+
+        setTimeout(() => {
+            copyFeedback.classList.remove("visible");
+        }, 2000);
+
+    } catch (err) {
+
+        const range = document.createRange();
+
+        range.selectNode(codeValue);
+
+        window.getSelection().removeAllRanges();
+
+        window.getSelection().addRange(range);
+
+        document.execCommand("copy");
+
+        copyFeedback.classList.add("visible");
+
+        setTimeout(() => {
+            copyFeedback.classList.remove("visible");
+        }, 2000);
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

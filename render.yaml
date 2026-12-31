@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: weed-minibot
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node index.js
+    healthCheckPath: /ping
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: OWNER_NUMBER
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: PREFIX
+        value: "."
+      - key: WORK_TYPE
+        value: public
